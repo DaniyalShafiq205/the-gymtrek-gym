@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/*
+ * ATHLETIC CARBON & COPPER LUXURY THEME
+ * The Gymtrek Gym — A9 Indus Mehran, Malir Cantonment, Karachi
+ */
+:root {
+  --brand-dark: #090B10;
+  --brand-dark-card: #141923;
+  --brand-accent: #D97706;
+  --brand-accent-light: #F59E0B;
+  --brand-accent-muted: #B45309;
+  --brand-trust: #10B981;
+  --brand-trust-dark: #059669;
+  --brand-canvas: #F8FAFC;
+  --brand-surface: #EFF3F8;
+  --brand-white: #FFFFFF;
+  --brand-ink: #0F172A;
+  --brand-body: #334155;
+  --brand-muted: #64748B;
+  --brand-border: #E2E8F0;
+}
+
+@theme inline {
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-dark-card: var(--brand-dark-card);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-light: var(--brand-accent-light);
+  --color-brand-accent-muted: var(--brand-accent-muted);
+  --color-brand-trust: var(--brand-trust);
+  --color-brand-trust-dark: var(--brand-trust-dark);
+  --color-brand-canvas: var(--brand-canvas);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-body: var(--brand-body);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-border: var(--brand-border);
+  --font-display: var(--font-display-var), Georgia, Cambria, "Times New Roman", serif;
+  --font-ui: var(--font-ui-var), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans-var), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--brand-canvas);
+  color: var(--brand-body);
+}
+
+body {
+  background-color: var(--brand-canvas);
+  color: var(--brand-body);
+  font-family: var(--font-sans-var), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display-var), Georgia, serif;
+}
+
+.font-ui {
+  font-family: var(--font-ui-var), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background-color: var(--brand-accent);
+  color: #FFFFFF;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Lightweight Scroll-Reveal Animation (prefers-reduced-motion safe) */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Brand Range Slider */
+input[type="range"].brand-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+}
+
+input[type="range"].brand-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--brand-accent);
+  border: 3px solid var(--brand-dark);
+  box-shadow: 0 0 0 1px var(--brand-accent-light), 0 4px 12px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].brand-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: var(--brand-accent-light);
+}
+
+input[type="range"].brand-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--brand-accent);
+  border: 3px solid var(--brand-dark);
+  box-shadow: 0 0 0 1px var(--brand-accent-light), 0 4px 12px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
